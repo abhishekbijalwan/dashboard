@@ -1,0 +1,158 @@
+export const nodeAvatarStyle = (palette: { bg: string; accent: string }) => ({
+  flexShrink: 0,
+  width: 32,
+  height: 32,
+  borderRadius: "50%",
+  background: palette.bg,
+  border: `2px solid ${palette.accent}`,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+});
+
+export const nodeIconStyle = (palette: { accent: string }) => ({
+  fontSize: 11,
+  fontWeight: 700,
+  color: palette.accent,
+  fontFamily: "'Outfit', sans-serif",
+  lineHeight: 1,
+});
+import { RIGHT_PANEL_WIDTH } from "../../constants";
+
+export const sidePanelStyles = {
+  container: {
+    position: "absolute" as const,
+    right: 0,
+    top: 0,
+    width: RIGHT_PANEL_WIDTH,
+    height: "100%",
+    background: "rgba(15,23,42,0.98)",
+    borderLeft: "1px solid rgba(99,102,241,0.15)",
+    backdropFilter: "blur(12px)",
+    display: "flex" as const,
+    flexDirection: "column" as const,
+    overflow: "hidden",
+  },
+  header: {
+    display: "flex" as const,
+    alignItems: "center" as const,
+    justifyContent: "space-between" as const,
+    padding: "16px",
+    borderBottom: "1px solid rgba(99,102,241,0.1)",
+    flexShrink: 0,
+    gap: 8,
+  },
+  nodeInfo: {
+    display: "flex" as const,
+    alignItems: "center" as const,
+    gap: 8,
+  },
+  nodeName: {
+    fontSize: 14,
+    fontWeight: 600,
+    color: "#e2e8f0",
+  },
+  nodeId: {
+    fontSize: 11,
+    color: "#94a3b8",
+  },
+  deleteButton: {
+    background: "rgba(239,68,68,0.1)",
+    color: "#f87171",
+    border: "1px solid rgba(239,68,68,0.2)",
+    borderRadius: 4,
+    padding: "4px 8px",
+    fontSize: 11,
+    fontWeight: 500,
+    cursor: "pointer" as const,
+  },
+  scrollContent: {
+    flex: 1,
+    overflowY: "auto" as const,
+    padding: "16px",
+  },
+  section: {
+    marginBottom: 20,
+  },
+  sectionTitle: {
+    fontSize: 12,
+    fontWeight: 600,
+    color: "#cbd5e1",
+    marginBottom: 8,
+    textTransform: "uppercase" as const,
+    letterSpacing: "0.05em",
+  },
+  actionButtons: {
+    display: "flex" as const,
+    gap: 7,
+    marginBottom: 14,
+  },
+  startNodeBadge: {
+    background: "var(--accent, #6366f1)",
+    color: "#0a0d14",
+    padding: "5px 12px",
+    borderRadius: 8,
+    fontSize: 11,
+    fontWeight: 700,
+  },
+  edgesSection: {
+    borderTop: "1px solid #1e293b",
+    paddingTop: 12,
+  },
+  edgesSectionHeader: {
+    display: "flex" as const,
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  edgesSectionTitle: {
+    fontSize: 9,
+    fontWeight: 800,
+    color: "#cedaec",
+    letterSpacing: "0.1em",
+  },
+  emptyEdgesState: {
+    color: "#1e293b",
+    fontSize: 11,
+    textAlign: "center" as const,
+    padding: 14,
+  },
+  errorsSection: {
+    marginTop: 12,
+    background: "rgba(239,68,68,0.06)",
+    border: "1px solid rgba(239,68,68,0.2)",
+    borderRadius: 8,
+    padding: 10,
+  },
+  errorItem: {
+    fontSize: 10,
+    color: "#f87171",
+  },
+  actionButton: (bgColor: string) => ({
+    flex: 1,
+    background: `${bgColor}20`,
+    color: bgColor,
+    border: `1px solid ${bgColor}40`,
+    borderRadius: 6,
+    padding: "6px 12px",
+    fontSize: 11,
+    fontWeight: 500,
+    cursor: "pointer" as const,
+  }),
+  edgesList: {
+    display: "flex" as const,
+    flexDirection: "column" as const,
+    gap: 8,
+  },
+  edgeItem: {
+    background: "rgba(99,102,241,0.05)",
+    border: "1px solid rgba(99,102,241,0.15)",
+    borderRadius: 6,
+    padding: 8,
+  },
+  errorText: {
+    fontSize: 11,
+    color: "#f87171",
+    marginTop: 4,
+  },
+};

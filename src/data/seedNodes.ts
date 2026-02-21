@@ -1,0 +1,57 @@
+import type { Node } from "../types";
+
+export const SEED_NODES: Node[] = [
+  {
+    id: "start",
+    label: "Start",
+    description: "Entry point of the flow",
+    x: 160,
+    y: 240,
+    isStart: true,
+    color: "#818cf8",
+    edges: [{ to: "validate", condition: "always" }],
+  },
+  {
+    id: "validate",
+    label: "Validate",
+    description: "Input validation step",
+    x: 380,
+    y: 130,
+    isStart: false,
+    color: "#34d399",
+    edges: [
+      { to: "process", condition: "valid" },
+      { to: "error", condition: "invalid" },
+    ],
+  },
+  {
+    id: "process",
+    label: "Process",
+    description: "Core processing logic",
+    x: 600,
+    y: 240,
+    isStart: false,
+    color: "#fb923c",
+    edges: [{ to: "end", condition: "success" }],
+  },
+  {
+    id: "error",
+    label: "Error",
+    description: "Handle validation errors",
+    x: 380,
+    y: 360,
+    isStart: false,
+    color: "#f472b6",
+    edges: [{ to: "start", condition: "retry" }],
+  },
+  {
+    id: "end",
+    label: "End",
+    description: "Flow completed successfully",
+    x: 800,
+    y: 240,
+    isStart: false,
+    color: "#22d3ee",
+    edges: [],
+  },
+];
